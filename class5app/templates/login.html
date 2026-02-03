@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        form {
+            width: 320px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+        }
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+        .success {
+            color: green;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<form id="loginForm" novalidate>
+    <label>Email</label>
+    <input type="email" id="email" required>
+    <div class="error" id="emailError"></div>
+
+    <label>Password</label>
+    <input type="password" id="password" required minlength="6">
+    <div class="error" id="passwordError"></div>
+
+    <button type="submit">Login</button>
+</form>
+
+<div class="success" id="successMsg"></div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let emailError = document.getElementById("emailError");
+    let passwordError = document.getElementById("passwordError");
+    let successMsg = document.getElementById("successMsg");
+
+    emailError.textContent = "";
+    passwordError.textContent = "";
+    successMsg.textContent = "";
+
+    let valid = true;
+
+
+    if (!email.includes("@") || email.endsWith("@gmail.com")) {
+        emailError.textContent = "Enter a valid email (Gmail not allowed)";
+        valid = false;
+    }
+
+    
+    if (password.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    
+    if (valid) {
+        successMsg.textContent = "Thanks for logging in, " + email;
+    }
+});
+</script>
+
+</body>
+</html>
